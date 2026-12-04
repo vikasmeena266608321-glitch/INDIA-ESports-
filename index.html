@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101010">
+<title>INDIA ESPORTS</title>
+<style>
+:root{--bg:#0b0b0d;--panel:#17171b;--panel2:#202026;--orange:#ff6a00;--text:#f5f5f5;--muted:#a6a6ad;--line:#303037}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:20px 16px 16px;background:linear-gradient(135deg,#241006,#101010 70%);border-bottom:1px solid var(--line)}
+.brand{font-weight:900;letter-spacing:1px;font-size:23px}.brand span{color:var(--orange)}.sub{color:var(--muted);font-size:12px;margin-top:4px}
+main{max-width:720px;margin:auto;padding:14px 14px 90px}
+.hero{background:linear-gradient(120deg,#ff6a00,#a93600);border-radius:18px;padding:18px;color:white;margin:4px 0 16px}
+.hero h1{font-size:22px;margin:0 0 6px}.hero p{margin:0;font-size:13px;opacity:.95}
+.tabs{display:flex;gap:7px;overflow:auto;margin-bottom:16px}.tab{border:1px solid var(--line);background:var(--panel);color:var(--muted);padding:10px 13px;border-radius:12px;white-space:nowrap;font-weight:700}.tab.active{background:var(--orange);color:#fff;border-color:var(--orange)}
+h2{font-size:17px;margin:18px 0 10px}.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}.stat,.card{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:13px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:4px}
+.card{margin-bottom:10px}.row{display:flex;justify-content:space-between;align-items:center;gap:10px}.tag{font-size:11px;background:#352013;color:#ff9a50;padding:5px 8px;border-radius:20px;font-weight:800}.muted{color:var(--muted);font-size:12px}.card h3{margin:8px 0 5px;font-size:16px}.details{display:flex;gap:12px;flex-wrap:wrap;color:#c8c8ce;font-size:12px;margin:10px 0}
+button{border:0;background:var(--orange);color:white;padding:11px 14px;border-radius:11px;font-weight:800;font-size:13px;cursor:pointer}button.secondary{background:var(--panel2);border:1px solid var(--line)}button.danger{background:#8f2525}.full{width:100%}
+input,select{width:100%;background:#101014;color:white;border:1px solid var(--line);border-radius:10px;padding:12px;margin:6px 0 12px;font:inherit}
+label{font-size:12px;color:#c9c9ce}.formbox{background:var(--panel);border:1px solid var(--line);border-radius:15px;padding:14px;margin-bottom:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}th,td{text-align:left;padding:11px 7px;border-bottom:1px solid var(--line)}th{color:var(--muted)}
+.empty{padding:25px;text-align:center;color:var(--muted);background:var(--panel);border-radius:14px}
+footer{position:fixed;bottom:0;left:0;right:0;background:#111116;border-top:1px solid var(--line);padding:10px 14px calc(10px + env(safe-area-inset-bottom));text-align:center;color:var(--muted);font-size:11px}
+.notice{background:#30200f;border:1px solid #70400e;color:#ffd0a6;border-radius:12px;padding:11px;font-size:12px;line-height:1.5;margin:12px 0}
+.hidden{display:none!important}
+@media(min-width:600px){main{padding-top:20px}.grid{grid-template-columns:repeat(4,1fr)}}
+</style>
+</head>
+<body>
+<header><div class="brand">INDIA <span>ESPORTS</span></div><div class="sub">TOURNAMENTS • RANKINGS • COMMUNITY</div></header>
+<main>
+ <section class="hero"><h1>अपना गेम दिखाओ! 🏆</h1><p>टूर्नामेंट में शामिल हों, पॉइंट्स कमाएँ और लीडरबोर्ड में ऊपर जाएँ।</p></section>
+ <nav class="tabs">
+  <button class="tab active" data-tab="home">होम</button><button class="tab" data-tab="tournaments">टूर्नामेंट</button><button class="tab" data-tab="leaderboard">रैंकिंग</button><button class="tab" data-tab="profile">प्रोफाइल</button><button class="tab" data-tab="admin">एडमिन</button>
+ </nav>
+ <section id="home" class="page">
+  <div class="grid"><div class="stat"><small>कुल टूर्नामेंट</small><strong id="statT">0</strong></div><div class="stat"><small>रजिस्टर्ड खिलाड़ी</small><strong id="statP">0</strong></div><div class="stat"><small>आपके मैच</small><strong id="statM">0</strong></div><div class="stat"><small>आपके पॉइंट्स</small><strong id="statPts">0</strong></div></div>
+  <h2>🔥 आने वाले टूर्नामेंट</h2><div id="homeList"></div>
+  <div class="notice">यह शुरुआती डेमो ऐप है। डेटा इसी मोबाइल के ब्राउज़र में सेव होता है। असली ऑनलाइन लाइव रैंकिंग, सुरक्षित एडमिन लॉगिन और पेमेंट के लिए सर्वर/बैकएंड जोड़ना होगा।</div>
+ </section>
+ <section id="tournaments" class="page hidden"><h2>सभी टूर्नामेंट</h2><div id="tournamentList"></div></section>
+ <section id="leaderboard" class="page hidden"><h2>🏆 लीडरबोर्ड</h2><div class="card"><table><thead><tr><th>रैंक</th><th>खिलाड़ी</th><th>किल</th><th>पॉइंट्स</th></tr></thead><tbody id="rankRows"></tbody></table></div><p class="muted">डेमो रैंकिंग — एडमिन टैब से रिजल्ट/पॉइंट्स अपडेट करें।</p></section>
+ <section id="profile" class="page hidden"><h2>आपकी प्रोफाइल</h2><div class="formbox"><label>गेमर नाम</label><input id="playerName" placeholder="अपना गेमर नाम लिखें"><label>Free Fire UID</label><input id="playerUid" placeholder="अपनी UID लिखें" inputmode="numeric"><button class="full" onclick="saveProfile()">प्रोफाइल सेव करें</button></div><div id="profileInfo" class="muted"></div></section>
+ <section id="admin" class="page hidden"><h2>एडमिन पैनल (डेमो)</h2><div class="notice">यह पासवर्ड केवल इस डेमो स्क्रीन को लॉक करता है; इसे सुरक्षित ऑनलाइन एडमिन सिस्टम न समझें।</div>
+  <div id="adminGate" class="formbox"><label>डेमो पासवर्ड</label><input id="adminPass" type="password" placeholder="डिफॉल्ट: admin123"><button class="full" onclick="unlockAdmin()">एडमिन खोलें</button></div>
+  <div id="adminArea" class="hidden">
+   <div class="formbox"><h3>नया टूर्नामेंट जोड़ें</h3><label>टूर्नामेंट का नाम</label><input id="newTitle" placeholder="जैसे Solo Battle"><label>मैच की तारीख और समय</label><input id="newDate" type="datetime-local"><label>एंट्री</label><select id="newType"><option>Free</option><option>Paid</option></select><label>प्राइज (₹ या विवरण)</label><input id="newPrize" placeholder="जैसे ₹500"><label>मैक्स खिलाड़ी</label><input id="newSlots" type="number" value="48" min="2"><button class="full" onclick="addTournament()">टूर्नामेंट बनाएं</button></div>
+   <div class="formbox"><h3>खिलाड़ी के पॉइंट्स अपडेट करें</h3><label>गेमर नाम</label><input id="scoreName" placeholder="गेमर नाम"><label>किल्स</label><input id="scoreKills" type="number" min="0" value="0"><label>पॉइंट्स</label><input id="scorePoints" type="number" min="0" value="0"><button class="full" onclick="updateScore()">रैंकिंग अपडेट करें</button></div>
+   <button class="secondary full" onclick="lockAdmin()">एडमिन लॉक करें</button>
+  </div>
+ </section>
+</main>
+<footer>INDIA ESPORTS • अनऑफिशियल कम्युनिटी डेमो</footer>
+<script>
+const KEY='india_esports_demo_v1';
+const seed={profile:{name:'',uid:''},tournaments:[
+{id:1,title:'Solo Survival Cup',date:'2026-12-08T18:00',type:'Free',prize:'₹500',slots:48,joined:[]},
+{id:2,title:'Duo Clash Championship',date:'2026-12-10T19:00',type:'Paid',prize:'₹1,000',slots:24,joined:[]},
+{id:3,title:'Squad Night Battle',date:'2026-12-12T20:00',type:'Free',prize:'₹750',slots:48,joined:[]}
+],scores:[{name:'ShadowX',kills:12,points:28},{name:'亗RIDER',kills:9,points:22},{name:'KingFF',kills:7,points:17}]};
+let data;try{data=JSON.parse(localStorage.getItem(KEY))||seed}catch(e){data=seed}
+function save(){localStorage.setItem(KEY,JSON.stringify(data));render()}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function joinedCount(){return data.tournaments.reduce((n,t)=>n+t.joined.length,0)}
+function card(t){let joined=t.joined.some(p=>p.uid===data.profile.uid&&data.profile.uid);return `<div class="card"><div class="row"><span class="tag">${esc(t.type)} ENTRY</span><span class="muted">${t.joined.length}/${t.slots} खिलाड़ी</span></div><h3>${esc(t.title)}</h3><div class="details"><span>📅 ${esc((t.date||'').replace('T',' '))}</span><span>🏆 ${esc(t.prize)}</span></div><button ${joined?'class="secondary" disabled':''} onclick="joinTournament(${t.id})">${joined?'जॉइन हो चुका है':'टूर्नामेंट जॉइन करें'}</button></div>`}
+function render(){
+ document.getElementById('statT').textContent=data.tournaments.length;
+ document.getElementById('statP').textContent=new Set(data.tournaments.flatMap(t=>t.joined.map(p=>p.uid))).size;
+ document.getElementById('statM').textContent=data.tournaments.filter(t=>t.joined.some(p=>p.uid===data.profile.uid&&data.profile.uid)).length;
+ let mine=data.scores.find(s=>s.name===data.profile.name);document.getElementById('statPts').textContent=mine?mine.points:0;
+ let sorted=[...data.tournaments].sort((a,b)=>a.date.localeCompare(b.date));
+ document.getElementById('homeList').innerHTML=sorted.slice(0,2).map(card).join('')||'<div class="empty">अभी कोई टूर्नामेंट नहीं है।</div>';
+ document.getElementById('tournamentList').innerHTML=sorted.map(card).join('')||'<div class="empty">अभी कोई टूर्नामेंट नहीं है।</div>';
+ let scores=[...data.scores].sort((a,b)=>b.points-a.points);
+ document.getElementById('rankRows').innerHTML=scores.map((s,i)=>`<tr><td>#${i+1}</td><td>${esc(s.name)}</td><td>${s.kills}</td><td><b>${s.points}</b></td></tr>`).join('')||'<tr><td colspan="4">अभी रैंकिंग उपलब्ध नहीं है</td></tr>';
+ document.getElementById('playerName').value=data.profile.name;document.getElementById('playerUid').value=data.profile.uid;
+ document.getElementById('profileInfo').textContent=data.profile.name?`गेमर: ${data.profile.name} • UID: ${data.profile.uid||'नहीं दी गई'}`:'अपनी प्रोफाइल भरें।';
+}
+function showTab(id){document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hidden',p.id!==id));document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===id));}
+document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
+function saveProfile(){let name=document.getElementById('playerName').value.trim(),uid=document.getElementById('playerUid').value.trim();if(!name||!uid){alert('गेमर नाम और UID दोनों भरें।');return}data.profile={name,uid};save();alert('प्रोफाइल सेव हो गई!')}
+function joinTournament(id){if(!data.profile.name||!data.profile.uid){alert('पहले प्रोफाइल टैब में नाम और UID सेव करें।');showTab('profile');return}let t=data.tournaments.find(x=>x.id===id);if(t.joined.some(p=>p.uid===data.profile.uid)){alert('आप पहले से जॉइन हैं।');return}if(t.joined.length>=t.slots){alert('स्लॉट पूरे हो गए।');return}if(t.type==='Paid'&&!confirm('यह Paid टूर्नामेंट है। यह डेमो किसी तरह का भुगतान नहीं लेता। आगे बढ़ें?'))return;t.joined.push({name:data.profile.name,uid:data.profile.uid});save();alert('डेमो में आपकी एंट्री दर्ज हो गई!')}
+function unlockAdmin(){if(document.getElementById('adminPass').value!=='admin123'){alert('गलत पासवर्ड');return}document.getElementById('adminGate').classList.add('hidden');document.getElementById('adminArea').classList.remove('hidden')}
+function lockAdmin(){document.getElementById('adminGate').classList.remove('hidden');document.getElementById('adminArea').classList.add('hidden');document.getElementById('adminPass').value=''}
+function addTournament(){let title=document.getElementById('newTitle').value.trim(),date=document.getElementById('newDate').value,prize=document.getElementById('newPrize').value.trim(),slots=Number(document.getElementById('newSlots').value),type=document.getElementById('newType').value;if(!title||!date||!prize||slots<2){alert('सभी जानकारी सही भरें।');return}data.tournaments.push({id:Date.now(),title,date,type,prize,slots,joined:[]});save();['newTitle','newDate','newPrize'].forEach(id=>document.getElementById(id).value='');alert('टूर्नामेंट बन गया!')}
+function updateScore(){let name=document.getElementById('scoreName').value.trim(),kills=Number(document.getElementById('scoreKills').value),points=Number(document.getElementById('scorePoints').value);if(!name||kills<0||points<0){alert('सही जानकारी भरें।');return}let s=data.scores.find(x=>x.name.toLowerCase()===name.toLowerCase());if(s){s.kills=kills;s.points=points}else data.scores.push({name,kills,points});save();alert('रैंकिंग अपडेट हो गई!')}
+render();
+</script>
+</body></html>
