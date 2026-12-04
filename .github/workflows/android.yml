@@ -1,0 +1,39 @@
+
+name: Build INDIA ESPORTS APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download project
+        uses: actions/checkout@v4
+
+      - name: Setup Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Android
+        uses: android-actions/setup-android@v3
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Extract project
+        run: unzip -q INDIA_ESPORTS_Android_Project.zip -d project
+
+      - name: Build APK
+        run: gradle -p project/INDIA_ESPORTS_Android assembleDebug
+
+      - name: Save APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: INDIA-ESPORTS-APK
+          path: project/INDIA_ESPORTS_Android/app/build/outputs/apk/debug/app-debug.apk
+          
